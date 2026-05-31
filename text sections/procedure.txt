@@ -1,0 +1,52 @@
+Procedure: What was done - for a motivated reader to replicate
+
+Need to include: 
+Hardware Setup
+Software Setup
+Data Analysis
+
+
+In my words: 
+
+Wiring it up
+
+Part 1: Calibration and exploration of the sample windows
+
+Set the feeler gauge flat and tape the ends to the table. This will essentially zero it. Select sampling window i. Adjust both potentiometers until we get readings as close as possible to 0 for both Vg and Vamp. For Vg, since it’s smaller, we want to be at the tipping point between + and - voltage. 
+
+Use the following sampling windows: i = +-0.64, +-1.28, +-2.56, +-5.12, +-10.24 and repeat the procedure. Save data for mean Vs, Vg, Vamp and their standard deviations in tabular format.
+
+Consolidate all of the separate tabular data into a single sheet using any preferred software. This will determine the selection of our sample window. For this project, the selected sample window is +-2.56V. This is explained later in the discussion.
+
+Part 2: Determination of radius
+
+Algorithm 
+
+Wrote an algorithm before the lab that follows the specific flowchart shown before. Here is the explanation in more detail of what it does: 
+
+
+Get a packet from the DAQ containing 2500 discretized samples of Vs, Vg and Vamp through a USB connection enumerated as a virtual COM port. Python contains several public libraries that can be used to receive this data (such as), but any other language of preference may be used. Compute the mean and standard deviations of these values using the following formula:
+
+(can we include formulas in the discussion?)
+
+The mean value of each packet per variable will be used for all calculations. Before measuring radius, the tare measurement must be found (same data collection process, with the gauge laying flat) and input as variables when running the script for radius determination. 
+
+To calculate radius, receive the packet, calculate the standard deviations, perform tare subtraction and using the tared deltaV values, use equation (eqn #) to calculate strain. Then use eqn (eqn #) to calculate radius of curvature, rho, from strain and the also inputted values of t and d. 
+
+Hardware Setup
+
+Wired up the DAQ with the SGA and the SMD in the configuration below (figure 3):
+
+(Figure 3) 
+
+And it will look like this: 
+
+(Figure 4 - take picture at home…)
+
+Set the strain gauge flat on the table, and taped both ends to ensure it stayed in the same position. Used potentiometers on the SGA (one for Vg, the other for Vamp) to balance the bridge until the voltage reading was as close to 0 as possible. 
+
+Because the voltage reading was never 0, that non-zero but non-negligible voltage was input as Vg tare (from Vg) and Vamp_tare (from Vamp), so we are measuring a true deltaVg and deltaVamp from as close to 0 as possible. 
+
+The feeler gauge was secured to the surface of the RFR using painters tape, shown in figure below
+
+(Figure 5 - take a picture tomorrow…)

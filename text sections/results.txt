@@ -1,0 +1,35 @@
+Voltage,CH0 - Vs,STD (CH0),CH1 - Vg,STD (CH1),CH2 - Vamp,STD (CH2),Strain Vg,Strain Vamp,ri Vg,ri Vamp
+0.64,0.639922,0,-0.000022,0.000039,0.013131,0.003988,-0.000065,0.000044,-309834.5693,457919.0466
+1.28,1.279844,0,0.000002,0.000019,0.015637,0.003919,0.000003,0.000026,5938093,769045.7
+2.56,2.498343,0.00015,-0.000001,0.000014,0.002071,0.00444,0,0.000002,-41729801.02,11336856.03
+5.12,2.497546,0.000308,-0.000016,0.000097,0.006528,0.0039,-0.000012,0.000006,-1682135.525,3595262.733
+10.24,2.496278,0.000519,0,0,0.003569,0.003634,0,0.000003,Inf,6571456
+
+```
+
+Here is the data from the **CORRECT data - Part 2** table in CSV format:``` csv
+Elapsed Time,CH0 - Vs,STD (CH0),CH1 - Vg,STD (CH1),CH2 - Vamp,STD (CH2),Strain Vg,Strain Vamp,ri Vg,ri Vamp
+146.2163,2.498374,0.000137,-8e-06,0.000031,-0.00115,0.006815,0.000004,-8e-06,52368.9,-29571.5
+318.5937,2.49837,0.000143,0.001183,0.000058,-1.12386,0.009282,0.000919,-0.00097,250.024,-238.374
+324.1847,2.498371,0.000138,0.001184,0.00006,-1.12263,0.014247,0.00092,-0.00097,249.8086,-238.633
+328.6681,2.498361,0.000143,0.001177,0.000059,-1.1238,0.014251,0.000915,-0.00097,251.297,-238.386
+334.0581,2.49836,0.000143,0.001185,0.000061,-1.12383,0.014245,0.000921,-0.00097,249.6316,-238.38
+
+```This CSV includes the main header row and the 5 recorded data entries:1.  **146.2163**: Initial reading with low strain.
+2.  **318.5937**: Reading with increased strain and voltage.
+3.  **324.1847**: Reading with consistent strain.
+4.  **328.6681**: Reading with consistent strain.
+5.  **334.0581**: Final reading in the set.
+
+(the first reading is the tare, the rest are multiple readings I took of the radius for redundancy - not sure if they matter or not).
+
+
+Given: 
+
+Some Uncertainties,"Manufacture, rule of thumb",
+Parameter,Uncertainty,Units
+t,0.015,"absolute, mm"
+d,0.02,"absolute, mm"
+Flexible Tape,"1/2 smallest readable division, typ 0.5 mm","absolute,mm"
+"Gf, 2.0, manufacturer",0.50%,"relative, none"
+"Gain, 900, manufacturer",0.50%,"relative, none"

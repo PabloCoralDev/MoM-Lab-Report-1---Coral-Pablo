@@ -1,0 +1,17 @@
+include
+- sample windows vg for all 5 and all stdevs
+- sample windows vamp for all 5 and all stdevs
+- sample windows Vs for all 5 and all stdevs
+
+Sample windows are = 0.64, 1.28, 2.56, 5.12, 10.24 (all +-)
+
+- Sample window resolutions for ALL 
+- Note staurated readings 
+- tare values for radius 
+- Vg for radius based on Vg
+- Vamp for radius based on Vamp
+- Vs for radius
+- std dev vg for radius 
+- std dev vamp for radius 
+- Circumf for radius
+- Table of given values (GF and others) -- BUT PUT IN THE UNCERTAINTY SECTION

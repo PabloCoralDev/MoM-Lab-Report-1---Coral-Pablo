@@ -1,0 +1,13 @@
+- do not break sentences between eqns
+- define all vars BEFORE the equation
+- put equation number BEFORE we present the equation
+- reduce hanging indent and reduce general breaks (verticals) -  a little bit over what word uses.
+- make algorithm steps MORE CLEAR in the procedure - for every single step have input, output and process
+--> strain and radius calcs, storage missing (in, proc, out)
+--> mention the SEPARATE function
+- have a formula that goes => I SHOULD have the equation BEFORE the flowchart so I can reference the equation
+--> flowchart is probably best in the procedure so I can explain all eqns FIRST and THEN flowchart. Explain first andt then visualize. 
+
+ DO NOT put spaces in between parts (no large spaces)
+
+ 

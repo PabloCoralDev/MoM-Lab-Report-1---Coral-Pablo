@@ -1,0 +1,150 @@
+% ── III. Results ──────────────────────────────────────────────────────────────
+\section{Results}
+\label{sec:results}
+\subsection*{Part~1: Sample-Window Exploration}
+\begin{table*}[tp]
+    \centering
+    \caption{Voltage statistics and window resolution for each sample window
+             (Part~1). All voltages in \si{\volt}; 95\% CI $= 2\sigma$.}
+    \label{tab:sample_windows}
+    \begin{tabularx}{\textwidth}{
+        >{\centering\arraybackslash}X
+        >{\centering\arraybackslash}X
+        >{\centering\arraybackslash}X
+        >{\centering\arraybackslash}X
+        >{\centering\arraybackslash}X
+        >{\centering\arraybackslash}X
+        >{\centering\arraybackslash}X
+        >{\centering\arraybackslash}X}
+        \toprule\toprule
+        Window (\si{\volt}) & Resolution (\si{\volt}) &
+        $\bar{V}_S$ (\si{\volt}) & $\sigma_{V_S}$ (\si{\volt}) &
+        $\bar{V}_g$ (\si{\volt}) & $\sigma_{V_g}$ (\si{\volt}) &
+        $\bar{V}_\text{amp}$ (\si{\volt}) & $\sigma_{V_\text{amp}}$ (\si{\volt}) \\
+        \midrule
+        $\pm0.64$  & 0.000078 & 0.639922 & 0.000000 & $-$0.000022 & 0.000039 & 0.013131 & 0.003988 \\
+        $\pm1.28$  & 0.000156 & 1.279844 & 0.000000 &    0.000002 & 0.000019 & 0.015637 & 0.003919 \\
+        $\pm2.56$  & 0.000313 & 2.498343 & 0.000150 & $-$0.000001 & 0.000014 & 0.002071 & 0.004440 \\
+        $\pm5.12$  & 0.000625 & 2.497546 & 0.000308 & $-$0.000016 & 0.000097 & 0.006528 & 0.003900 \\
+        $\pm10.24$ & 0.001250 & 2.496278 & 0.000519 &    0.000000 & 0.000000 & 0.003569 & 0.003634 \\
+        \bottomrule
+    \end{tabularx}
+\end{table*}
+The per-channel statistics recorded at each of the five sample windows are
+summarised in \cref{tab:sample_windows}. The 95\% confidence interval for each channel
+is $\mu_{95} = 2\sigma$ ($N = 2\,500$). Window resolution is computed as the
+full-scale range divided by the 14-bit ADC count ($2^{14}$), as defined in
+\cref{eq:adc_resolution}.
+The $\pm\SI{0.64}{V}$ and $\pm\SI{1.28}{V}$ windows produced saturated
+readings on the $V_S$ channel ($\sigma_{V_S} = 0$), as the \SI{2.5}{V}
+regulated excitation voltage exceeded the window range and was clipped at the ADC rail;
+this is discussed further in \cref{sec:discussion}. The $\pm\SI{2.56}{V}$
+window was selected for Part~2.
+\subsection*{Part~2: Radius Determination}
+\subsubsection*{Tare measurement}
+With the SMD lying flat, the tare packet yielded the reference voltages
+listed in \cref{tab:tare}.
+\begin{table}[H]
+    \centering
+    \caption{Tare-packet channel means and standard deviations ($N = 2\,500$).}
+    \label{tab:tare}
+    \begin{tabularx}{\columnwidth}{
+        >{\centering\arraybackslash}X
+        >{\centering\arraybackslash}X
+        >{\centering\arraybackslash}X}
+        \toprule\toprule
+        Channel & Mean (\si{\volt}) & $\sigma$ (\si{\volt}) \\
+        \midrule
+        $V_S$                        &  2.498374 & 0.000137 \\
+        $V_{g,\text{tare}}$          & $-$0.000008 & 0.000031 \\
+        $V_{\text{amp},\text{tare}}$ & $-$0.001150 & 0.006815 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+\subsubsection*{Strain-gauge radius measurements}
+Four packets were acquired with the SMD mounted on the RFR at the
+$\pm\SI{2.56}{V}$ window. The per-packet channel statistics are reported in
+\cref{tab:part2_raw}, and the resulting strain and inside-radius estimates
+$r_{i,V_g}$ and $r_{i,V_\text{amp}}$ are summarised in \cref{tab:part2_radii}.
+Mean values across the four packets are reported in \cref{tab:summary}.
+\begin{table}[H]
+    \centering
+    \caption{Per-packet channel means and standard deviations for the four
+             radius-determination packets ($N = 2\,500$; 95\% CI $= 2\sigma$).
+             All voltages in \si{\volt}.}
+    \label{tab:part2_raw}
+    \setlength{\tabcolsep}{3pt}% give the 6 numeric columns room for "-1.123.."
+    \begin{tabularx}{\columnwidth}{
+        >{\centering\arraybackslash}X
+        >{\centering\arraybackslash}X
+        >{\centering\arraybackslash}X
+        >{\centering\arraybackslash}X
+        >{\centering\arraybackslash}X
+        >{\centering\arraybackslash}X}
+        \toprule\toprule
+        $\bar{V}_S$ & $\sigma_{V_S}$ &
+        $\bar{V}_g$ & $\sigma_{V_g}$ &
+        $\bar{V}_\text{amp}$ & $\sigma_{V_\text{amp}}$ \\
+        \midrule
+        2.498370 & 0.000143 & 0.001183 & 0.000058 & $-$1.12386 & 0.009282 \\
+        2.498371 & 0.000138 & 0.001184 & 0.000060 & $-$1.12263 & 0.014247 \\
+        2.498361 & 0.000143 & 0.001177 & 0.000059 & $-$1.12380 & 0.014251 \\
+        2.498360 & 0.000143 & 0.001185 & 0.000061 & $-$1.12383 & 0.014245 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+\begin{table}[H]
+    \centering
+    \caption{Tared strains and radius estimates per packet.
+             Uncertainties are propagated via RSS (see \cref{app:uncertainty}).}
+    \label{tab:part2_radii}
+    \begin{tabularx}{\columnwidth}{
+        >{\centering\arraybackslash}X
+        >{\centering\arraybackslash}X
+        >{\centering\arraybackslash}X
+        >{\centering\arraybackslash}X}
+        \toprule\toprule
+        $\varepsilon_{V_g}$ &
+        $\varepsilon_{V_\text{amp}}$ &
+        $r_{i,V_g}$ (\si{\mm}) &
+        $r_{i,V_\text{amp}}$ (\si{\mm}) \\
+        \midrule
+        0.000919 & 0.000970 & 250.024 & 238.374 \\
+        0.000920 & 0.000970 & 249.809 & 238.633 \\
+        0.000915 & 0.000970 & 251.297 & 238.386 \\
+        0.000921 & 0.000970 & 249.632 & 238.380 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+\subsubsection*{Circumferential radius measurement}
+The circumference of the RFR was measured as $C = \SI{63.00}{in}$,
+converted to $C = \SI{1600.20}{\mm}$ using the exact factor
+$\SI{1}{in} = \SI{25.4}{\mm}$. The tape measure has $\frac{1}{8}$~in
+graduations, giving an instrument uncertainty of $\mu_C = \frac{1}{2}
+\times \frac{1}{8}~\text{in} = \SI{1.5875}{\mm}$ (95\% CI). Applying
+\cref{eq:circ_radius} yields
+$r_C = \SI{1600.20}{\mm} / (2\pi) = \SI{254.7}{\mm}
+\pm \SI{0.25}{\mm}$ (95\% CI).
+\subsubsection*{Summary}
+The three radius estimates are compared in \cref{tab:summary}. The circumferential
+method gives $r_C$ directly via \cref{eq:circ_radius}; the strain-gauge methods
+arrive at the same surface via $r_i = r - t/2$ per \cref{eq:r_inside}.
+Uncertainties are propagated from the RSS analysis in \cref{app:uncertainty}.
+\begin{table}[H]
+    \centering
+    \caption{Summary of radius estimates from all three methods
+             (95\% CI on all uncertainties).}
+    \label{tab:summary}
+    \begin{tabularx}{\columnwidth}{
+        >{\centering\arraybackslash}X
+        >{\centering\arraybackslash}X
+        >{\centering\arraybackslash}X}
+        \toprule\toprule
+        Method & $|\bar{r}|$ (\si{\mm}) & $\mu_{95}$ (\si{\mm}) \\
+        \midrule
+        Strain gauge ($V_g$)          & 250.2 & 29.9 \\
+        Strain gauge ($V_\text{amp}$) & 238.4 & 22.5 \\
+        Circumference                 & 254.7 & 0.25 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}

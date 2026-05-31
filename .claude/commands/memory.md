@@ -1,0 +1,1 @@
+Read the file at "Claude Memory/context.md" in full. This is your briefing for the EML 3301 Lab 1 report project. Acknowledge that you have read it and summarize: (1) what sections are complete, (2) what is pending, and (3) the three most important formatting rules to never violate.

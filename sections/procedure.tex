@@ -1,0 +1,149 @@
+% ── II. Procedure ─────────────────────────────────────────────────────────────
+\section{Procedure}
+\label{sec:procedure}
+\subsection*{Hardware Setup}
+The SMD was connected to the SGA, which was in turn connected to the SADI DAQ
+in the configuration shown in \cref{fig:wiring}. The SGA supplied a regulated \SI{2.5}{V} excitation voltage
+$V_S$~\cite{ootb:sga} to the Wheatstone bridge; the SADI DAQ recorded the
+bridge differential voltage $V_g$ and amplified output $V_\text{amp}$ on
+separate analog input channels. The DAQ communicated with the host computer over a
+USB connection enumerated as a virtual COM port.
+Because the strain gauge is a passive resistive element, the SMD leads are
+non-polarized and may be connected to the SG$+$ or SG$-$ terminals of the
+SGA in either orientation without affecting measurement validity.
+\begin{figure}[tb]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/Figure 3}
+    \caption{Wiring diagram showing the SMD connected to the Strain Gauge
+             Amplifier V3 (SGA) and the SADI DAQ. The DAQ supplies excitation
+             voltage $V_S$ and records $V_g$ (AIN1) and $V_\text{amp}$ (AIN2)
+             on separate differential analog input channels.}
+    \label{fig:wiring}
+\end{figure}
+The physical bench configuration is shown in \cref{fig:bench}.
+\begin{figure}[tb]
+    \centering
+    \includegraphics[width=0.75\columnwidth]{figures/Figure 4}
+    \caption{Physical bench configuration showing the SMD (right), SGA
+             (top), and DAQ (bottom) prior to mounting the SMD on the RFR.}
+    \label{fig:bench}
+\end{figure}
+\subsection*{Software Setup}
+A data-acquisition script was written prior to the laboratory session following
+the algorithm described below. Strain and radius computations are implemented
+in a dedicated calculation subVI called from the main acquisition loop; this
+subVI accepts tared voltages, gauge parameters, and geometry inputs, and
+returns fiber strain, neutral-axis radius $r$, and inside radius
+$r_i = r - t/2$ per \cref{eq:r_inside}.
+Each iteration begins by reading one 50~ms packet from the DAQ over the serial
+port, yielding 2\,500 samples each of $V_S$, $V_g$, and $V_\text{amp}$.
+The per-packet mean $\overline{V}$ and standard deviation $\sigma_V$ are then
+computed for each channel; because $N = 2\,500 > 200$, the 95\% confidence
+interval is estimated as $\mu = 2\sigma$, consistent with the large-sample
+Gaussian approximation.
+When several packets of the same channel are combined, the packet means are
+averaged and their standard deviations are combined into the standard deviation
+of the mean by combining variances --- the standard deviations themselves are
+never averaged --- as given by \cref{eq:std_mean}:
+\begin{equation}
+    \sigma_{\overline{V}} =
+        \frac{\sqrt{\sigma_{V,1}^{2} + \sigma_{V,2}^{2} + \cdots + \sigma_{V,n}^{2}}}{n}
+    \label{eq:std_mean}
+\end{equation}
+The combined 95\% confidence interval is then $\mu = 2\sigma_{\overline{V}}$.
+Tare subtraction follows. With $\overline{V}_{g,\text{tare}}$ and
+$\overline{V}_{\text{amp},\text{tare}}$ denoting the means collected with the
+SMD lying flat, the tared differential voltages $\Delta V_g$ and
+$\Delta V_\text{amp}$ are given by \cref{eq:tare}:
+\begin{equation}
+    \Delta V_g = \overline{V}_g - \overline{V}_{g,\text{tare}}
+    \qquad
+    \Delta V_\text{amp} = \overline{V}_\text{amp}
+                          - \overline{V}_{\text{amp},\text{tare}}
+    \label{eq:tare}
+\end{equation}
+Strain is then computed in the dedicated calculation function. With tared
+voltages $\Delta V_g$ and $\Delta V_\text{amp}$, excitation voltage
+$\overline{V}_S$, gauge factor $\mathrm{GF} = 2$, and amplifier gain
+$\mathrm{gain}$ as inputs, fiber strain is obtained from \cref{eq:strain_vg}
+for the direct channel:
+\begin{equation}
+    \varepsilon_{V_g} = \frac{4\,\Delta V_g}{\mathrm{GF} \cdot \overline{V}_S}
+    \label{eq:strain_vg}
+\end{equation}
+and from \cref{eq:strain_vamp} for the amplified channel:
+\begin{equation}
+    \varepsilon_{V_\text{amp}} =
+        \frac{4\,\Delta V_\text{amp}}{\mathrm{GF} \cdot \overline{V}_S
+        \cdot \mathrm{gain}}
+    \label{eq:strain_vamp}
+\end{equation}
+Each strain value is then converted to a radius estimate. With feeler gauge
+thickness $t = \SI{0.4}{mm}$ and adhesive layer thickness $d = \SI{0.03}{mm}$
+as inputs, the neutral-axis offset $y$ is computed via \cref{eq:y}. The
+strain--curvature relationship of \cref{eq:strain_curvature} is applied to
+yield the neutral-axis radius $r$, and \cref{eq:r_inside} then subtracts
+$t/2$ to obtain the inside radius estimates $r_{i,V_g}$ and
+$r_{i,V_\text{amp}}$. If the
+save flag is set, all computed values for the current packet (means, standard
+deviations, strains, and radii) are appended to an in-memory array. On loop
+exit, the full array is written to a CSV file. This sequence is summarized
+visually as a flowchart in \cref{fig:flowchart}.
+\begin{figure}[!b]
+    \centering
+    \includegraphics[width=0.75\columnwidth]{figures/Figure 2}
+    \caption{Flowchart of the data acquisition script. Each 50~ms block is
+             acquired, its mean and standard deviation computed, tare offsets
+             subtracted, and strain and radius values calculated before the
+             data are optionally written to a CSV file.}
+    \label{fig:flowchart}
+\end{figure}
+\subsection*{Part~1: Sample-Window Exploration}
+With the SMD lying flat on the bench and both ends taped to prevent movement,
+the two SGA potentiometers were adjusted to bring $V_g$ and $V_\text{amp}$ as
+close to zero as possible. For $V_g$ in particular, the balance point was
+sought at the boundary between positive and negative output. Data were then
+collected at five sample windows: $\pm\SI{0.64}{V}$, $\pm\SI{1.28}{V}$,
+$\pm\SI{2.56}{V}$, $\pm\SI{5.12}{V}$, and $\pm\SI{10.24}{V}$. At each
+window, one 50~ms packet was acquired and the mean and standard deviation of
+$V_S$, $V_g$, and $V_\text{amp}$ were recorded. Results from all five windows
+were consolidated into a single table for comparison, which informed the window
+selection for Part~2. Some windows produced saturated readings, as discussed
+in \cref{sec:discussion}.
+\subsection*{Part~2: Radius Determination}
+\subsubsection*{Tare measurement}
+With the SMD lying flat on the bench, a tare packet was acquired and the
+resulting means $\overline{V}_{g,\text{tare}}$ and
+$\overline{V}_{\text{amp},\text{tare}}$ were stored. These offsets account for
+any residual bridge imbalance that the potentiometer adjustment could not
+eliminate.
+\subsubsection*{Strain-gauge radius measurement}
+The SMD was secured to the outer surface of the RFR using painters tape, as
+shown in \cref{fig:smdonrfr}, ensuring full contact along the feeler gauge.
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.75\columnwidth]{figures/Figure 5}
+    \caption{SMD secured to the outer surface of the RFR with painters tape.
+             The feeler gauge lies flat against the RFR surface, with the
+             \SI{120}{\ohm} strain gauge bonded to its outer face.}
+    \label{fig:smdonrfr}
+\end{figure}
+A data packet was acquired at the $\pm\SI{2.56}{V}$ sample window. The
+acquisition script executed the algorithm described above, producing inside
+radius estimates $r_{i,V_g}$ and $r_{i,V_\text{amp}}$ from the strain-gauge
+measurements.
+\subsubsection*{Circumferential radius measurement}
+The circumference $C$ of the RFR was measured with a flexible tape measure.
+The flat face of the tape was pressed flush against the outer surface of the
+RFR to ensure consistent contact, and painters tape was applied at intervals
+around the circumference to keep the tape taut and prevent it from lifting
+away from the surface during the reading, as shown in \cref{fig:tape}.
+The radius was obtained from \cref{eq:circ_radius}.
+\begin{figure}[tb]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/Figure 6}
+    \caption{Flexible tape measure secured around the circumference of the RFR
+             with painters tape to maintain flush contact and consistent
+             tension during the measurement.}
+    \label{fig:tape}
+\end{figure}

@@ -1,0 +1,90 @@
+\documentclass[journal]{IEEEtran}
+
+% ── Packages ──────────────────────────────────────────────────────────────────
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{siunitx}
+\usepackage{hyperref}
+\usepackage{cleveref}
+\crefname{figure}{Figure}{Figures}
+\Crefname{figure}{Figure}{Figures}
+\crefname{equation}{Equation}{Equations}
+\Crefname{equation}{Equation}{Equations}
+\crefname{table}{Table}{Tables}
+\Crefname{table}{Table}{Tables}
+% caption and subcaption conflict with IEEEtran's internal caption handling.
+% Use \caption{} normally — IEEEtran handles formatting natively.
+% Uncomment only if switching away from IEEEtran:
+% \usepackage{caption}
+% \usepackage{subcaption}
+\usepackage{float}
+\usepackage{microtype}
+\usepackage{etoolbox}
+% Tighten vertical space before all heading levels
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+    {6pt \@plus 2pt \@minus 1pt}%
+    {3pt}%
+    {\normalfont\large\scshape\centering}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+    {4pt \@plus 1pt \@minus 1pt}%
+    {1pt}%
+    {\normalfont\itshape}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+    {3pt \@plus 1pt \@minus 1pt}%
+    {0.5pt}%
+    {\normalfont\itshape}}
+\makeatother
+
+% IEEEtran's journal class uses \flushbottom, which stretches inter-element
+% glue to force every column to the full text height. Combined with forced
+% [H] figures that leave columns partly empty, this produces large, uneven
+% vertical gaps around paragraphs and equations. \raggedbottom keeps the
+% natural spacing and lets column bottoms be ragged instead.
+\raggedbottom
+
+% ── Table spacing ─────────────────────────────────────────────────────────────
+% Roomier rows (clear blank space between rows) and vertical centering of the
+% tabularx X columns, so a single-line value lines up with the middle of a
+% wrapped multi-line label instead of clinging to its top.
+\renewcommand{\arraystretch}{1.4}
+\renewcommand\tabularxcolumn[1]{m{#1}}
+
+% ── siunitx config ────────────────────────────────────────────────────────────
+\sisetup{
+    uncertainty-mode = separate,
+    range-phrase     = --,
+}
+
+% ── Hyperref config ───────────────────────────────────────────────────────────
+\hypersetup{
+    colorlinks = true,
+    linkcolor  = blue,
+    citecolor  = blue,
+    urlcolor   = blue,
+}
+
+% ── Title block ───────────────────────────────────────────────────────────────
+\title{EML 3301 Mechanics of Materials Laboratory\\Lab 1: [TEXT]}
+\author{Pablo Stuff\\University of Florida}
+\date{}
+
+% ──────────────────────────────────────────────────────────────────────────────
+\begin{document}
+
+\maketitle
+
+\input{sections/abstract}       % Abstract + Index Terms (unnumbered)
+
+\input{sections/introduction}   % I.  Introduction
+\input{sections/procedure}      % II. Procedure
+\input{sections/results}        % III. Results
+\input{sections/discussion}     % IV. Discussion
+\input{sections/conclusion}     % V.  Conclusion
+
+\input{sections/appendices}     % Appendices (unnumbered)
+\input{sections/references}     % References  (unnumbered)
+
+\end{document}

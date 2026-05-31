@@ -1,0 +1,18 @@
+Main: 
+✔ Complete introduction @done (5/29/2026, 3:01:13 PM)
+
+Extras: 
+✘ Add Code as Sample/Starting point @cancelled (5/29/2026, 3:01:08 PM)
+✔ Make wiring diagram for DAQ @done (5/29/2026, 3:01:10 PM)
+
+Critial: 
+✔ Add equation for ri (not there??) @done (5/29/2026, 4:24:34 PM)
+☐ 1/8 graduation line in results is a bit jarring (line crossing)
+☐ NEED to talk about the fact that we implemented a function that calculates RI
+✔ add statistical weighted avg for results (see gemini chat) @done (5/31/2026, 10:48:05 AM)
+☐ REMOVE the words subVi from the software setup section
+☐ REMOVE 'if the save flag is set' (p3)
+☐ Add voltage window visualization from Claude
+☐ Add double line to the bottom
+
+

@@ -1,0 +1,21 @@
+# LaTeX build artifacts
+*.aux
+*.log
+*.toc
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.nav
+*.snm
+*.vrb
+
+# Output PDF (comment out if you want to track the PDF)
+# main.pdf
+
+# OS
+.DS_Store

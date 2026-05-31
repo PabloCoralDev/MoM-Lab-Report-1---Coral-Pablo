@@ -1,0 +1,68 @@
+Introduction: 
+
+Clear Objectives - explore, measure, assess
+
+The purpose of this lab report was to determine the radius of a Turn Stone ring foot rest (RFR), found in the lab’s TS31202B stool, exploring different measurement techniques to determine which yields the most accurate results. A single-axis strain measurement device (SMD) configured in a quarter Wheatstone bridge was used to determine the linear strain at the curvature of the RFR, which was then translated into a radius using the strain-curvature relationship. The capture-and-translate procedure was done with both a direct bridge differential voltage (Vg) and an amplified bridge differential voltage (Vamp), each providing a different radius estimate. A flexible tailor’s tape measure was also used to record the circumference of the RFR, and the circumference-radius relationship was used to obtain yet another estimate of the RFR’s radius, providing a total of 3 different calculated radii.
+
+The datasheet for a standard turnstone RFR was obtained, and the actual diameter was determined to be 20in, thus yielding a reference radius of 10in. The accuracy of the different measurement techniques will be scrutinized using 10 in as the true value.
+
+
+
+
+
+
+
+Background - Must mention: 
+
+Data collection hardware - what goes on BEFORE the algorithm
+Strain gauge and setup 
+Using the quarter wheatstone bridge and outputs
+ADC in the SADI DAQ
+Discretized Voltage to Radius relationships - what goes on DURING the algorithm
+Uncertainty background - how we asses our results
+
+
+The SMD is composed of a 40mm thick feeler gauge and a 120ohm strain gauge, bonded together with a cyanoacrylate glue. To determine curvature from measured strain, we use the strain-curvature relationship
+
+Rho = y/epsilon (1)
+
+Where y represents the distance from the neutral axis, epsilon represents fiber strain and rho represents radius of curvature. When using the SMD, it must be taken into account that the surface that the strain is being measured on is at a very specific distance from the neutral axis of the feeler gauge. This vastly influences results as strain increases proportionally to this distance. (@claude I know this paragraph can be improved to get my point across).
+
+Figure 1, shown below, illustrates the configuration of the SMD:
+
+(figure 1)
+
+Measuring the strain presents another challenge. A standard 120ohm strain gauge with a +-3% strain range will produce small changes in resistance, as proven below: 
+
+DeltaR/R -> proportional -? deltax/x. Experimentally, we have found that they are related by a factor of 2. Therefore, DeltaR/R = GF*deltax/x = GF*epsilon
+
+Where GF is experimentally defined as 2. Using the standard strain range, we find that deltaR = GF*+-0.03*120ohm = +-7.2ohm
+
+This 7.2ohm resistance change causes a voltage (V = I*R) that is difficult to measure directly due to the the baseline noise of 120ohm. Because resistance varies around a non-zero center (120ohm) an operational amplifier cannot be used directly as both the relevant data and the noise would be amplified equally. It thus becomes essential to use an analog substractor first to extract the relevant data from the strain gauge, and then amplify the raw signal.
+For this, Out of the Box’s (OOTB) Strain Gauge Amplifier V3 (SGA) was selected. The SGA consists of a quarter-configuration Wheatstone bridge, and an operational amplifier. The quarter-configuration wheatstone bridge is made up of four resistors arranged in a diamond configuration and connected to an excitation voltage, Vs. Three resistors have fixed values, while the fourth is the strain gauge whose resistance changes under strain. The operational amplifier (op amp) is outside the scope of this laboratory.
+(need explanation about wheatstone bridges that is NOT procedural in nature, and that a motivated reader could research on and replicate).
+In the bridge’s balanced state, the voltmeter measures only small differential voltage changes caused by strain-induced resistance variations in the strain gauge. This improves sensitivity and allows very small resistance changes to be detected accurately.
+The SAG outputs both a bridge voltage, Vg, and an amplified bridge voltage, Vamp. Since these values are continuous (analog), we must use a data collection device to interface with a computer for data transfer and analysis over a COM port. OOTB’s SADI Data Acquisition Board (DAQ) was selected for this purpose, and wired to the SAG for both Vg and Vamp collection.
+
+The DAQ’s on-board analog-to-digital converter (ADC) takes samples at 50kHz, sending packets of results to the computer every 50ms. Using our known relationship for frequency and time, we get:
+
+F = 1/t, thus 50khz = 50 000hz -> t = 1/50000 = 2x10^-5s per sample, we send samples every 50 x 10^-3 s therefore ever 50ms there are 2500 samples (@claude show math here).
+
+Program and why resolution matters (introduce final formulas):
+
+To analyze each packet, and determine a radius measurement from the raw data, a program was implemented that followed the flow chart shown below in Figure 2: 
+
+(Figure 2)
+
+Because of the ADC’s limited bit depth of 14 bits (16384 possible values at any given time), an appropriate sample window must be chosen to provide the highest resolution possible that does not produce saturated readings. Resolution is defined by the equation: 
+
+(resolution equation) -> depends on sampling window (Vmax and Vmin)
+
+So it can be seen that a too large sampling window may not provide enough granularity for accurate results, while a very small sampling window will over saturate once Vmax and Vim are exceeded. 
+
+
+Uncertainty and what is it
+
+As it is necessary to determine which method of radius determination is most accurate, the concept of uncertainty must be introduced. Uncertainty quantifies the error on a given calculation. RSS uncertainty will be used, which is defined by the following equation:
+
+(rss uncertainty).

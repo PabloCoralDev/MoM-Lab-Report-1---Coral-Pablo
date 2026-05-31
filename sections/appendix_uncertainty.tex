@@ -1,0 +1,209 @@
+% ── Appendix A: Uncertainty Analysis ──────────────────────────────────────────
+\subsection*{Given and Instrument Uncertainties}
+All given and instrument-defined uncertainties used in this analysis are listed
+in \cref{tab:given_unc}. Gauge factor and amplifier gain uncertainties are stated as
+relative values by the manufacturer; the absolute equivalents are used in all
+RSS calculations below.
+\begin{table}[H]
+    \centering
+    \caption{Given and instrument uncertainties.
+             Sources: manufacturer datasheet (MFR); rule of thumb (ROT).}
+    \label{tab:given_unc}
+    \setlength{\tabcolsep}{4pt}%
+    \begin{tabularx}{\columnwidth}{
+        >{\hsize=1.15\hsize\centering\arraybackslash}X
+        >{\hsize=0.70\hsize\centering\arraybackslash}X
+        >{\hsize=0.90\hsize\centering\arraybackslash}X
+        >{\hsize=1.25\hsize\centering\arraybackslash}X}
+        \toprule\toprule
+        Name & Symbol & Uncertainty & Source \\
+        \midrule
+        Feeler gauge thickness  & $\mu_t$      & \SI{0.015}{\mm}   & MFR \\
+        Adhesive thickness      & $\mu_d$      & \SI{0.020}{\mm}   & MFR \\
+        Gauge factor            & $\mu_{GF}$   & \SI{0.010}{}      & MFR (0.50\%) \\
+        Amplifier gain          & $\mu_{gain}$ & \num{4.5}         & MFR (0.50\%) \\
+        Circumference (tape)    & $\mu_C$      & \SI{1.5875}{\mm}  & ROT ($\tfrac{1}{2}\times\tfrac{1}{8}$~in) \\
+        $\pi$                   & —          & exact             & $\geq$12 sig.\ figs.\ used \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+\subsection*{Statistical Uncertainties}
+The statistically developed uncertainties for the directly measured voltage
+channels are listed in \cref{tab:stat_unc}. Each DAQ packet contains $N = 2\,500$
+samples, so the large-sample Gaussian approximation applies and a single
+packet's 95\% confidence interval is $\mu = 2\sigma$. For each loaded channel,
+four packets were acquired; the four packet means are averaged, and the four
+per-packet standard deviations are combined into the standard deviation of the
+mean via \cref{eq:std_mean} (combining variances, not averaging the standard
+deviations). The developed 95\% uncertainty is then $\mu = 2\sigma_{\overline{V}}$.
+The tare values are single packets, so $\mu = 2\sigma$.
+\begin{table}[H]
+    \centering
+    \caption{Statistical uncertainties (95\% CI) for the directly measured
+             voltages. Loaded channels combine four packets via
+             \cref{eq:std_mean}; tare values are single packets.}
+    \label{tab:stat_unc}
+    \begin{tabularx}{\columnwidth}{
+        >{\centering\arraybackslash}X
+        >{\centering\arraybackslash}X
+        >{\centering\arraybackslash}X
+        >{\centering\arraybackslash}X}
+        \toprule\toprule
+        Name & Symbol & $N$ & $\mu$ (95\% CI) \\
+        \midrule
+        Bridge voltage (loaded)    & $\mu_{V_g}$             & $4\times2\,500$ & \SI{59.5}{\micro\volt} \\
+        Bridge voltage (tare)      & $\mu_{V_{g,\text{tare}}}$ & 2\,500        & \SI{62.0}{\micro\volt} \\
+        Amplified voltage (loaded) & $\mu_{V_\text{amp}}$    & $4\times2\,500$ & \SI{13.18}{\milli\volt} \\
+        Amplified voltage (tare)   & $\mu_{V_{\text{amp},\text{tare}}}$ & 2\,500 & \SI{13.63}{\milli\volt} \\
+        Excitation voltage         & $\mu_{V_S}$             & $4\times2\,500$ & \SI{141.8}{\micro\volt} \\
+        Tared bridge voltage       & $\mu_{\Delta V_g}$      & ---             & \SI{85.9}{\micro\volt} \\
+        Tared amplified voltage    & $\mu_{\Delta V_\text{amp}}$ & ---         & \SI{19.78}{\milli\volt} \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+The tared differential voltages $\Delta V_g$ and $\Delta V_\text{amp}$ are
+differences of two independent measurements (loaded and tare), so their
+uncertainties combine in quadrature:
+$\mu_{\Delta V} = \sqrt{\mu_{V}^{2} + \mu_{V,\text{tare}}^{2}}$. The tared amplified
+value is reported in the amplified domain; it is divided by the gain in the
+strain calculation below. Combining variances (rather than averaging the
+standard deviations) assumes the per-packet standard deviation is stationary
+across packets, which is supported by the negligible variation in
+$\sigma_{V_g}$ across the four packets (\SIrange{58}{61}{\micro\volt}).
+\subsection*{RSS Propagation of \cref{eq:y}}
+The neutral-axis offset $y = d + t/2$ depends on two independent given
+quantities. Applying \cref{eq:rss} yields the uncertainty in $y$ as
+\cref{eq:u_y}:
+\begin{equation}
+    \mu_y = \sqrt{\left(\frac{\partial y}{\partial d}\,\mu_d\right)^2
+               +\left(\frac{\partial y}{\partial t}\,\mu_t\right)^2}
+        = \sqrt{\mu_d^2 + \left(\frac{\mu_t}{2}\right)^2}
+    \label{eq:u_y}
+\end{equation}
+Substituting $\mu_d = \SI{0.020}{\mm}$ and $\mu_t = \SI{0.015}{\mm}$:
+\begin{equation}
+    \mu_y = \sqrt{(0.020)^2 + (0.0075)^2} = \SI{0.021}{\mm}
+    \label{eq:u_y_num}
+\end{equation}
+\subsection*{RSS Propagation of \cref{eq:strain_vg}}
+Strain from the direct bridge channel is
+$\varepsilon_{V_g} = 4\,\Delta V_g\,/\,(\mathrm{GF}\cdot\overline{V}_S)$.
+The RSS propagation through the three independent inputs
+$\Delta V_g$, $\mathrm{GF}$, and $\overline{V}_S$ gives \cref{eq:u_eps_vg}:
+\begin{equation}
+\begin{split}
+    \mu_{\varepsilon_{V_g}} = \Bigg[
+        &\left(\frac{4}{\mathrm{GF}\,\overline{V}_S}\,\mu_{\Delta V_g}\right)^2
+        +\left(\frac{-4\,\Delta V_g}{\mathrm{GF}^2\,\overline{V}_S}\,\mu_{GF}\right)^2 \\
+        &+\left(\frac{-4\,\Delta V_g}{\mathrm{GF}\,\overline{V}_S^2}\,\mu_{V_S}\right)^2
+    \Bigg]^{1/2}
+\end{split}
+\label{eq:u_eps_vg}
+\end{equation}
+Evaluating at representative mean values
+($\Delta V_g = \SI{1190.25}{\micro\volt}$,
+$\overline{V}_S = \SI{2.4984}{\volt}$):
+\begin{equation}
+\begin{split}
+    \mu_{\varepsilon_{V_g}} &= \big[(6.88\times10^{-5})^2
+                                 +(4.76\times10^{-6})^2 \\
+        &\quad +(5.41\times10^{-8})^2\big]^{1/2}
+                          = \num{6.9e-5}
+\end{split}
+\label{eq:u_eps_vg_num}
+\end{equation}
+\subsection*{RSS Propagation of \cref{eq:strain_vamp}}
+Strain from the amplified channel is
+$\varepsilon_{V_\text{amp}} = 4\,\Delta V_\text{amp}\,/\,(\mathrm{GF}\cdot\overline{V}_S\cdot\mathrm{gain})$.
+With four independent inputs the RSS propagation gives \cref{eq:u_eps_vamp}:
+\begin{equation}
+\begin{split}
+    \mu_{\varepsilon_{V_\text{amp}}} = \Bigg[
+        &\left(\frac{4}{\mathrm{GF}\,\overline{V}_S\,\mathrm{gain}}\,\mu_{\Delta V_\text{amp}}\right)^2 \\
+        &+\left(\frac{-4\,\Delta V_\text{amp}}{\mathrm{GF}^2\,\overline{V}_S\,\mathrm{gain}}\,\mu_{GF}\right)^2 \\
+        &+\left(\frac{-4\,\Delta V_\text{amp}}{\mathrm{GF}\,\overline{V}_S^2\,\mathrm{gain}}\,\mu_{V_S}\right)^2 \\
+        &+\left(\frac{-4\,\Delta V_\text{amp}}{\mathrm{GF}\,\overline{V}_S\,\mathrm{gain}^2}\,\mu_{gain}\right)^2
+    \Bigg]^{1/2}
+\end{split}
+\label{eq:u_eps_vamp}
+\end{equation}
+Evaluating at representative mean values
+($\Delta V_\text{amp} = \SI{-1.1224}{\volt}$):
+\begin{equation}
+\begin{split}
+    \mu_{\varepsilon_{V_\text{amp}}} &= \big[(1.69\times10^{-5})^2
+                                          +(4.99\times10^{-6})^2 \\
+        &\quad +(5.67\times10^{-8})^2
+                +(4.99\times10^{-6})^2\big]^{1/2} \\
+        &= \num{1.8e-5}
+\end{split}
+\label{eq:u_eps_vamp_num}
+\end{equation}
+\subsection*{RSS Propagation of \cref{eq:strain_curvature}}
+The neutral-axis radius $r = y/\varepsilon$ depends on both $y$ and
+$\varepsilon$. Applying \cref{eq:rss} to \cref{eq:strain_curvature}
+gives \cref{eq:u_rho}:
+\begin{equation}
+    \mu_r = \sqrt{
+        \left(\frac{1}{\varepsilon}\,\mu_y\right)^2
+       +\left(\frac{-y}{\varepsilon^2}\,\mu_\varepsilon\right)^2}
+    \label{eq:u_rho}
+\end{equation}
+Because $r_i = r - t/2$ and $t$ is a fixed instrument-given value,
+$\mu_{r_i} = \mu_r$.
+For $r_{i,V_g}$, with $\varepsilon_{V_g} = \num{9.19e-4}$ and
+$\mu_{\varepsilon_{V_g}} = \num{6.9e-5}$:
+\begin{equation}
+    \mu_{r_{i,V_g}} = \sqrt{(23.2)^2 + (18.8)^2} = \SI{29.9}{\mm}
+    \label{eq:u_rho_vg_num}
+\end{equation}
+For $r_{i,V_\text{amp}}$, with $|\varepsilon_{V_\text{amp}}| = \num{9.70e-4}$ and
+$\mu_{\varepsilon_{V_\text{amp}}} = \num{1.8e-5}$:
+\begin{equation}
+    \mu_{r_{i,V_\text{amp}}} = \sqrt{(22.0)^2 + (4.47)^2} = \SI{22.5}{\mm}
+    \label{eq:u_rho_vamp_num}
+\end{equation}
+\subsection*{RSS Propagation of \cref{eq:circ_radius}}
+The circumferential radius $r_C = C/(2\pi)$ depends on a single
+measured quantity $C$; $\pi$ is treated as exact (18 significant figures used).
+The propagation reduces to a single term:
+\begin{equation}
+    \mu_{r_C} = \frac{1}{2\pi}\,\mu_C
+          = \frac{\SI{1.5875}{\mm}}{2\pi}
+          = \SI{0.25}{\mm}
+    \label{eq:u_rho_circ}
+\end{equation}
+\subsection*{Summary of Propagated Uncertainties}
+All propagated uncertainties are collected in \cref{tab:unc_summary}. A propagated
+uncertainty is \emph{fixed} when its sensitivity coefficients (the partial
+derivatives) are constants, and a \emph{function} of the measured value otherwise.
+The offset $y = d + t/2$ and the circumferential radius $r_C = C/(2\pi)$ are linear
+in their inputs with constant sensitivities ($\partial y/\partial d = 1$,
+$\partial y/\partial t = \tfrac{1}{2}$, $\partial r_C/\partial C = 1/2\pi$), so
+$\mu_y$ and $\mu_{r_C}$ do not depend on the measured value. The strain and
+inside-radius uncertainties, by contrast, are functions of the operating point:
+the sensitivities of $\varepsilon = 4\,\Delta V/(\mathrm{GF}\cdot\overline{V}_S)$
+vary with $\Delta V$ and $\overline{V}_S$, and $\mu_{r_i} = \mu_y/\varepsilon$ scales
+with the radius. The function-type values listed are representative, evaluated at
+the measured operating point.
+\begin{table}[H]
+    \centering
+    \caption{Summary of propagated uncertainties (95\% CI, RSS method).}
+    \label{tab:unc_summary}
+    \begin{tabularx}{\columnwidth}{
+        >{\centering\arraybackslash}X
+        >{\centering\arraybackslash}X
+        >{\centering\arraybackslash}X
+        >{\centering\arraybackslash}X}
+        \toprule\toprule
+        Variable & Fixed / Function & $\mu_{95}$ & Units \\
+        \midrule
+        $y$                    & Fixed    & 0.021 & \si{\mm} \\
+        $\varepsilon_{V_g}$    & Function & \num{6.9e-5} & — \\
+        $\varepsilon_{V_\text{amp}}$ & Function & \num{1.8e-5} & — \\
+        $r_{i,V_g}$            & Function & 29.9  & \si{\mm} \\
+        $r_{i,V_\text{amp}}$   & Function & 22.5  & \si{\mm} \\
+        $r_C$                  & Fixed    & 0.25  & \si{\mm} \\
+        \bottomrule
+    \end{tabularx}
+\end{table}

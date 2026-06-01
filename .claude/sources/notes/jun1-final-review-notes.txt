@@ -1,0 +1,50 @@
+All below in intro:
+
+- in intro paragraph 1, there is no direct relation between SMD, and then suddenly a voltage? This may be ok but I think there needs to be a clear statement that the voltages from from the amp.
+- in intro, Wheatsone bridge twice okay? Or is it redundant
+- in intro, eqn 2, epsilon and y look very different. is epsilon in the same variable/latex pack?
+- in intro, 'the neutral axis of the feeler gauge lies at its mid-plane (already implied from "the NA lies at t/2 from the surface of the RFR - said before)
+- REF: In intro, need to cite 120ohm strain gauge data sheet!
+- in intro, the DAQ transmits...we shouldn't mention fs before even defining what that is. Same for tblock. This can be made more formally
+- "also renders it discrete in amplitude" is wordy and doesn't make sense. Did you mean magnitude? what is "it" in this context?
+- what is a "count"? I get what you mean, but nothing should be implied
+- replace "sample windoww" with "sampling window" --> compare to how the notes talk about this
+
+All below for procedure
+- miu = 2*sigma should be defined as a formula wth a number took
+- procedure should be much more clear cut. it is NOT a description.
+- Tare substraction does NOT follow after finding the 95% confidence interval
+- The point of the software part of the procedure is to DEFINE a high-level algorithm overview, WITHOUT mentioning lab view or subVI's; a motivated reader should be able to do this in whatever language they want.
+- not "described above" but "previously described" or something that aligns with IEEE
+
+General comments
+- I don't believe N is ever explicitly said to be the sample size per packet. This is necessary, there shall be no ambiguities
+- NO EM DASHES
+
+keep in mind the order, and the names of the potentiometers (mostly applies for the procedure)
+3.  Adjust the balancing trim pot on amplifier until measured Vg (CH1) until the sign of the measured voltages just changes.  OOM of the voltage is expected to be ~ .000000X Volts
+4. Adjust the centering trim pot on amplifier until measured Vamp approaches "0" V.
+
+
+In the discussion, let's make sure to compare to known engineering standards. Here is 
+a q/a from the lab 1 discussion board:
+
+Here is the text transcribed from image_e0fd48.png:
+
+**Ryan Lopez**
+May 30 4:44pm | Last reply May 31 11:06am
+
+When it says to relate our findings to “previously published work or established engineering principles”. What exactly would qualify as an “established engineering principles” for example, would discussing how our results prove or don’t prove the relationship between strain and radius of curvature be adequate do we need to discuss something more defined like the Euler Bernoulli beam theory
+
+Hide 1 Reply | Reply | Mark as Unread
+
+---
+
+**Shannon Ridgeway** Teacher
+May 31 11:06am
+
+The first is sufficient.
+
+Reply | Mark as Unread
+
+- Super essential : Figure 4 CANNOT be shown after III. Results. Move that paragaph below Fig 4 if necessary.

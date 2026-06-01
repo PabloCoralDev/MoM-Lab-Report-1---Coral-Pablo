@@ -1,21 +1,97 @@
 % ── IV. Discussion ────────────────────────────────────────────────────────────
 \section{Discussion}
 \label{sec:discussion}
+\subsection*{Sample Windows and DAQ Performance}
+The window sweep exposed two distinct saturation mechanisms. On the $V_s$
+channel, the \SI{2.5}{V} regulated excitation exceeded the $\pm\SI{0.64}{V}$
+and $\pm\SI{1.28}{V}$ ranges, so every sample was recorded at the window limit
+and the standard deviation collapsed to zero (\cref{tab:sample_windows}); the
+smallest window that captured $V_s$ without saturating was $\pm\SI{2.56}{V}$.
+The amplified channel saturated differently: lying flat, $V_\text{amp}$ sat
+near zero and fit any window, but under load it swung to roughly
+$-\SI{1.12}{V}$, exceeding $\pm\SI{0.64}{V}$ and requiring at least
+$\pm\SI{1.28}{V}$. The direct bridge output $V_g$ remained near \SI{1}{mV} in
+both states and fit the finest $\pm\SI{0.64}{V}$ window. Because saturation
+depends on the loaded signal, the window for each channel was selected by
+flexing the gauge past the RFR curvature as a visual load check and widening
+the window only where saturation appeared, the procedure summarised in
+\cref{fig:flowchart}. This hand-loading is the main weakness of the selection:
+a calibration jig of known radius, larger than the stool and within the gauge's
+$\pm 3\%$ strain limit, would let the smallest non-saturating window for each
+channel be fixed repeatably while also validating the strain-to-radius chain.
 
-% Two discussion topics aligned with the procedural steps:
-%
-% Topic 1 — Sample Windows and ADC/DAQ Performance
-%   - Interpret how changing the sample window affects resolution and statistics.
-%   - Address saturation: which windows caused it and why.
-%   - Relate observed std dev / uncertainty to the theoretical ADC resolution.
-%
-% Topic 2 — Footrest Radius Estimation
-%   - Developed uncertainty reflects random error (precision).
-%   - Taring attempted to eliminate bias error; other bias errors may remain
-%     (e.g., gauge placement, beam geometry assumptions).
-%   - Identify a basis for the "true" radius (e.g., manufacturer spec, direct
-%     measurement) and use it to discuss accuracy of each method.
-%   - Compare the three radius estimates ($V_g$, $V_{\text{amp}}$,
-%     circumference) and discuss agreement.
-%
-% Calculation procedure (if not already in Introduction or Procedure) belongs here.
+Comparing each channel's standard deviation to its window resolution
+distinguishes resolution-limited from noise-limited readings. A standard
+deviation is the spread of a channel's samples about their mean, in volts, so it
+is directly comparable to the resolution, the voltage spanned by one ADC count.
+At their selected windows the resolutions are \SI{78}{\micro\volt} ($V_g$,
+$\pm\SI{0.64}{V}$), \SI{156}{\micro\volt} ($V_\text{amp}$, $\pm\SI{1.28}{V}$),
+and \SI{313}{\micro\volt} ($V_s$, $\pm\SI{2.56}{V}$). For $V_g$ and $V_s$ the
+standard deviations (\SI{59}{\micro\volt} and \SI{140}{\micro\volt}) are smaller
+than one count: the step size is too coarse to resolve the signal's true
+variation, so most samples fall on the same one or two codes and the recorded
+standard deviation reflects the quantization limit rather than genuine noise,
+discarding fine-scale information. The amplified channel behaves oppositely: its
+$\approx\SI{12}{mV}$ standard deviation spans about 77 counts, so the ADC fully
+resolves the fluctuation and the standard deviation reflects real random
+electronic noise. The amplifier therefore lifts the bridge signal off the
+quantization floor, trading a resolution-limited reading for a noise-limited one
+that, once divided by the gain of 900, yields a smaller strain uncertainty than
+the direct channel.
+\subsection*{Footrest Radius Estimates}
+The three estimates ($r_C = \SI{254.65\pm0.25}{\mm}$,
+$r_{i,V_g} = \SI{250\pm30}{\mm}$, and
+$r_{i,V_\text{amp}} = \SI{238\pm22}{\mm}$; all 95\% CI,
+\cref{tab:summary}) are assessed against the Steelcase specification, which
+lists a \SI{20}{in} outer diameter and so a reference radius of
+\SI{10}{in} $= \SI{254}{\mm}$.
+
+The two strain-based estimates are far less certain than the circumference-based measurement, with 
+the cause being geometric rather than statistical. The radius uncertainty is
+dominated by the term $(1/\varepsilon)\,\mu_y \approx \SI{22}{\mm}$. Here
+$1/\varepsilon$ is the sensitivity coefficient $\partial r/\partial y$ of the
+strain--curvature relation (\cref{eq:strain_curvature}), the partial derivative
+that multiplies $\mu_y$ in the RSS propagation; at $\varepsilon \approx \num{9.2e-4}$
+it equals about 1090, so it amplifies the geometric uncertainty, which traces
+almost entirely to the adhesive thickness: $d = \SI{0.03\pm0.02}{\mm}$ is a
+67\% relative uncertainty (the true value could lie anywhere from
+\SIrange{0.01}{0.05}{\mm}). This is a knowledge limit fixed by the
+manufacturer specification, not random scatter, so additional sampling cannot
+reduce it; directly measuring $d$ with a micrometer would collapse the dominant
+term. The gap between the two strain estimates comes from the remaining
+voltage term, which contributes \SI{18.8}{\mm} for $V_g$ but only
+\SI{4.5}{\mm} for $V_\text{amp}$: amplification shrinks the relative voltage
+uncertainty far more than the added \SI{0.5}{\percent} gain uncertainty costs,
+so the amplified channel is the more precise of the two despite its longer
+calculation chain.
+
+Taring the bridge before loading removed the residual imbalance left by the
+trim potentiometers, eliminating that bias source. Remaining bias is geometric:
+the nominal versus actual values of $d$ and $t$, the alignment of the active
+grid relative to the feeler-gauge neutral axis, and the assumption that the
+gauge conforms perfectly to the RFR. On accuracy, both strain confidence
+intervals bracket the \SI{254}{\mm} reference ($[220,\,280]$ and
+$[216,\,260]$\,\si{\mm}), so they are accurate but imprecise. The
+circumferential estimate lands within 0.3\% of the specification, yet its tight
+$\pm\SI{0.25}{\mm}$ interval sits just above \SI{254}{\mm}, indicating the
+method is precise enough to resolve a sub-millimetre offset from a nominal,
+rounded specification, consistent with the tape conforming over the outer
+(coated) surface and being read only to its $\tfrac{1}{8}$~in graduation, both
+of which bias the reading slightly long. All three 95\% confidence intervals
+nonetheless overlap, so the methods agree with one another, and the
+circumferential measurement is the best estimate of the footrest radius. That
+the two independent strain estimates and the tape estimate agree within
+uncertainty, and that both strain estimates bracket the reference radius,
+supports the linear strain--curvature relationship of \cref{eq:strain_curvature}
+as an adequate model for this measurement.
+
+The tape method carries its own limitations: a coarse $\tfrac{1}{8}$~in
+graduation, conformance over surface irregularities, sensitivity to tension and
+flushness, and a single cross-section that presumes circularity. Even so, it is
+roughly two orders of magnitude more precise than the strain method, because no
+$1/\varepsilon$ factor amplifies a poorly known geometric input. The strain
+approach would close much of that gap by measuring $d$ and $t$ directly,
+preferring the amplified channel, and validating the chain against a known-radius
+jig; the circumference would improve with a flexible tape of finer (millimetre
+or vernier) graduation and by averaging several cross-sectional readings to
+account for any out-of-roundness.

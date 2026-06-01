@@ -1,21 +1,28 @@
 % ── Abstract (unnumbered) ─────────────────────────────────────────────────────
 \begin{abstract}
-    % Briefly summarize the objective, key methods, main results, and conclusions.
-    % Typically 150--250 words. Written last.
-    %
-    % TODO (future pass — abstract not yet drafted): the class requires the
-    % abstract to carry BOTH estimated radii AND their uncertainties. Use these
-    % validated numbers (95% CI; verified independently against the Python
-    % uncertainty script, Formula 1 statistical method):
-    %   r_i,Vg   = 250.2 +- 29.9 mm   (strain gauge, direct bridge voltage)
-    %   r_i,Vamp = 238.4 +- 22.5 mm   (strain gauge, amplified voltage)
-    %   r_circ   = 254.7 +- 0.25 mm   (circumferential tape measurement)
-    %   Reference radius from spec: 10 in = 254 mm (RFR outer radius).
-    % All three estimates agree with the 254 mm reference within their CIs.
+    This laboratory explored digital data acquisition, resolution limits, and
+    measurement uncertainty by estimating the radius of curvature of a circular
+    footrest three independent ways and comparing them. Surface strain was
+    measured with a feeler-gauge strain gauge in a quarter-Wheatstone bridge,
+    read both as the direct bridge voltage and as an amplified voltage, and
+    converted to radius through the beam strain--curvature relationship; a
+    flexible tape measure gave a third estimate from the footrest circumference.
+    A sweep of five ADC sample windows characterised resolution and saturation,
+    and uncertainties were propagated by the root-sum-square method at 95\%
+    confidence. The strain-gauge methods gave inside radii of
+    \SI{250 +- 30}{\mm} (direct) and \SI{238 +- 22}{\mm} (amplified), while the
+    circumferential method gave \SI{254.65 +- 0.25}{\mm}, against a \SI{254}{\mm}
+    manufacturer reference. The circumferential estimate was the most accurate
+    and precise, within 0.3\% of the reference, whereas the two strain estimates
+    agreed with it within their 95\% confidence intervals but were nearly two
+    orders of magnitude less precise, limited by the 67\%-uncertain
+    adhesive-layer thickness amplified through the strain--curvature relation.
+    Amplification improved the strain-based precision despite adding gain
+    uncertainty.
 \end{abstract}
 
 % ── Index Terms (unnumbered) ──────────────────────────────────────────────────
 \begin{IEEEkeywords}
-    % 4--6 lowercase keywords, comma-separated, reflecting the lab's core topics.
-    % EXAMPLE (replace): keyword one, keyword two, keyword three, keyword four
+    analog-to-digital conversion, data acquisition, measurement uncertainty,
+    radius of curvature, strain gauge, Wheatstone bridge
 \end{IEEEkeywords}

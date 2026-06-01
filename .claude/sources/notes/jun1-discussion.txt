@@ -1,0 +1,32 @@
+- what does clipped at the ADC rail even mean. Point is; no jargon
+- do not say clipping. Say "saturating"
+- no em dashes.
+- metal tape cannot bend arond the circumference of a stool
+- calipers cannot measure a whole 20 in diameter accurately, I think. If they do, mention specifically that it's big calipers?
+
+
+
+Questions to address and fix
+- why is the radius unceratinty dominated by 1/eps * miu_y? is it bc 1/eps is the result of a partial? Mention this if so. 
+- explain : the part about comparing the stdevs to the minimum resolution
+is a bit confusing to me. What I understand is that stdev just
+means: "my mean varies by +-sdted (volts)" as in, all of
+my 1stdev values fall within +-stdev of the mean. Are we saying
+that the mean is fluctuating by a stdev in it's normal state, 
+but we are not getting those readings bc the stepsize is too small?
+
+but if we're not getting those readings cuz the step size is too small, 
+how come we even got them at those sample windos in the first place?
+
+I think I get it now 
+
+- standard devs are just calculated depending on how much a value fluctuates - i.e, it's not a physical quantity
+- the fact that the stdevs are LOWER than the resolution mean that we are missing some intermediary values, 
+and thus the final 'calculation' for the stdev ends up yielding a variation lower than the resoltuon. This implies data loss.
+
+
+--> resolution of the measurements is larger than the (variation? variance => make sure variance is the correct thing, if not use something else.)
+
+General fixes:
+
+i noticed you are using V_S instead of V_s. You can use a lowercase S, and you should (to keep it consistend with V_g, V_amp, etc...)

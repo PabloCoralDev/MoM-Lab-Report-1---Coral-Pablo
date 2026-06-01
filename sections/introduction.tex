@@ -3,25 +3,26 @@
 \label{sec:introduction}
 The objectives of this laboratory were to explore digital data acquisition,
 resolution limits, and uncertainty; and to compare three independent estimates
-of the radius of curvature of a test specimen, with propagated uncertainties
-throughout.
-The test specimen was the circular ring footrest (RFR) of a Turnstone TS31202B
-stool. A single-axis strain measurement device (SMD) in a quarter-Wheatstone
-bridge configuration measured longitudinal surface strain, converted to a
-radius estimate via the strain--curvature relationship using both the direct
-bridge voltage $V_g$ and the amplified output $V_\text{amp}$. A flexible tape
-measure provided a third estimate $r_C$ from the outer circumference $C$ via
+of the radius of curvature of a test specimen and their uncertainties.
+
+The test specimen was the circular ring footrest (RFR) of a Steelcase Turnstone TS31202B
+stool. A single-axis strain measurement device (SMD) bonded to the RFR sensed its
+longitudinal surface strain through a quarter-Wheatstone bridge, whose small output
+voltage $V_g$ was also amplified to $V_\text{amp}$. Each voltage was converted to a
+radius estimate through the strain--curvature relationship.
+A flexible tape measure provided a third estimate $r_C$ from the outer circumference $C$ via
 \cref{eq:circ_radius}:
 \begin{equation}
     r_C = \frac{C}{2\pi}
     \label{eq:circ_radius}
 \end{equation}
-The Steelcase Turnstone specification guide lists the RFR diameter as
+The TS31202B specification guide lists the RFR diameter as
 \SI{20}{in}~\cite{steelcase:turnstone}, assumed to be the outer diameter,
 giving a reference radius of \SI{10}{in}.
 \subsection*{Strain Measurement Device}
 The SMD consists of a \SI{0.4}{mm} feeler gauge bonded to a \SI{120}{\ohm}
-strain gauge with a cyanoacrylate adhesive layer, as shown in \cref{fig:smd}.
+strain gauge~\cite{sg:datasheet} with a cyanoacrylate adhesive layer, as shown
+in \cref{fig:smd}.
 To convert measured strain to radius of curvature, three quantities are
 required: $y$, the perpendicular distance from the neutral axis of the feeler
 gauge to the active grid of the strain gauge; $\varepsilon$, the measured
@@ -42,8 +43,8 @@ offset from $r$, as given in \cref{eq:r_inside}:
 \end{equation}
 The offset $y$ depends on two dimensions: $d = \SI{0.03}{mm}$, the
 manufacturer-provided thickness of the strain gauge backing and adhesive layer,
-and $t = \SI{0.4}{mm}$, the thickness of the feeler gauge. The neutral axis of
-the feeler gauge lies at its mid-plane, so $y$ is computed via \cref{eq:y}:
+and $t = \SI{0.4}{mm}$, the thickness of the feeler gauge, so $y$ is computed
+via \cref{eq:y}:
 \begin{equation}
     y = d + \frac{t}{2}
     \label{eq:y}
@@ -78,37 +79,39 @@ Because this variation is superimposed on a \SI{120}{\ohm} baseline,
 direct amplification would boost signal and noise equally. A Wheatstone bridge
 eliminates the baseline by comparing the gauge branch against three fixed
 resistors of equal nominal value arranged in a diamond shape and driven by an
-excitation voltage $V_S$. In the balanced (unstrained) state the bridge output
+excitation voltage $V_s$. In the balanced (unstrained) state the bridge output
 is zero; applied strain shifts the balance and produces a small differential
 voltage $V_g$ proportional to $\Delta R/R_0$. The Out of the Box (OOTB) Strain
 Gauge Amplifier V3 (SGA) implements this quarter-bridge configuration and
 follows it with an operational amplifier that scales $V_g$ to the amplified
-output $V_\text{amp}$.
+output $V_\text{amp}$ by a factor of 900.
 \subsection*{Digital Data Acquisition and ADC Resolution}
 Because $V_g$ and $V_\text{amp}$ are continuous analog signals, they must be
-digitized before computer analysis. The sampling frequency $f_s = \SI{50}{kHz}$
-of the OOTB SADI Data Acquisition Board (DAQ) corresponds to a sampling
-interval $\Delta t$ given by \cref{eq:sample_interval}:
+digitized before computer analysis. The OOTB SADI Data Acquisition Board (DAQ)
+samples each channel at a sampling frequency $f_s = \SI{50}{kHz}$, corresponding
+to a sampling interval $\Delta t$ given by \cref{eq:sample_interval}:
 \begin{equation}
     \Delta t = \frac{1}{f_s} = \frac{1}{\SI{50000}{Hz}} = \SI{2e-5}{s}
     \label{eq:sample_interval}
 \end{equation}
-The DAQ transmits data to the host computer in blocks every \SI{50}{ms}, so
-each block contains $N = f_s \times t_\text{block} = 50\,000 \times 0.05
-= 2\,500$ samples. This finite sample rate renders the acquisition discrete in
-time. The on-board analog-to-digital converter (ADC) also renders it discrete
-in amplitude: with a bit depth of $n = 14$ bits, the ADC resolves
-$2^{14} = 16\,384$ unique voltage levels. Defining $V_{\max}$ and $V_{\min}$
-as the upper and lower bounds of the selected sample window, the voltage
-resolution per count is given by \cref{eq:adc_resolution}:
+Samples are returned to the host computer in blocks of duration
+$t_\text{block} = \SI{50}{ms}$, so each block, or packet, holds
+$N = f_s\,t_\text{block} = 50\,000 \times 0.05 = 2\,500$ samples per channel.
+Sampling at a finite rate makes the digitized signal discrete in time; the
+on-board analog-to-digital converter (ADC) further makes it discrete in value.
+With a bit depth of $n = 14$ bits, the ADC resolves the input into
+$2^{14} = 16\,384$ distinct levels, each termed a count. Defining $V_{\max}$
+and $V_{\min}$ as the upper and lower bounds of the selected sample window, the
+voltage resolution, that is the voltage spanned by one count, is given by
+\cref{eq:adc_resolution}:
 \begin{equation}
     \mathrm{resolution} = \frac{V_{\max} - V_{\min}}{2^n - 1}
     \label{eq:adc_resolution}
 \end{equation}
-A wider window lowers resolution (fewer counts per volt), while a window that
-is too narrow causes saturation whenever the signal exceeds $V_{\max}$ or
-falls below $V_{\min}$. Selecting an appropriate sample window is therefore a
-key experimental decision. The acquisition algorithm is described in full in
+A wider window raises the volts per count and so coarsens the resolution, while
+a window narrower than the signal causes saturation whenever the input exceeds
+$V_{\max}$ or falls below $V_{\min}$. Selecting an appropriate sample window is
+therefore a key experimental decision. The acquisition algorithm is detailed in
 \cref{sec:procedure}.
 \subsection*{Uncertainty}
 Because all three radius estimates are derived from measured quantities, each

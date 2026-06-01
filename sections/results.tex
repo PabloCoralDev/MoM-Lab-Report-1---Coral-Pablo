@@ -18,7 +18,7 @@
         >{\centering\arraybackslash}X}
         \toprule\toprule
         Window (\si{\volt}) & Resolution (\si{\volt}) &
-        $\bar{V}_S$ (\si{\volt}) & $\sigma_{V_S}$ (\si{\volt}) &
+        $\bar{V}_s$ (\si{\volt}) & $\sigma_{V_s}$ (\si{\volt}) &
         $\bar{V}_g$ (\si{\volt}) & $\sigma_{V_g}$ (\si{\volt}) &
         $\bar{V}_\text{amp}$ (\si{\volt}) & $\sigma_{V_\text{amp}}$ (\si{\volt}) \\
         \midrule
@@ -36,10 +36,12 @@ is $\mu_{95} = 2\sigma$ ($N = 2\,500$). Window resolution is computed as the
 full-scale range divided by the 14-bit ADC count ($2^{14}$), as defined in
 \cref{eq:adc_resolution}.
 The $\pm\SI{0.64}{V}$ and $\pm\SI{1.28}{V}$ windows produced saturated
-readings on the $V_S$ channel ($\sigma_{V_S} = 0$), as the \SI{2.5}{V}
-regulated excitation voltage exceeded the window range and was clipped at the ADC rail;
-this is discussed further in \cref{sec:discussion}. The $\pm\SI{2.56}{V}$
-window was selected for Part~2.
+readings on the $V_s$ channel ($\sigma_{V_s} = 0$), as the \SI{2.5}{V}
+regulated excitation voltage exceeded the window range;
+this is discussed further in \cref{sec:discussion}. For Part~2, each channel
+was set to its own smallest non-saturating window ($\pm\SI{2.56}{V}$ for
+$V_s$, $\pm\SI{0.64}{V}$ for $V_g$, and $\pm\SI{1.28}{V}$ for
+$V_\text{amp}$), as motivated in \cref{sec:discussion}.
 \subsection*{Part~2: Radius Determination}
 \subsubsection*{Tare measurement}
 With the SMD lying flat, the tare packet yielded the reference voltages
@@ -55,15 +57,16 @@ listed in \cref{tab:tare}.
         \toprule\toprule
         Channel & Mean (\si{\volt}) & $\sigma$ (\si{\volt}) \\
         \midrule
-        $V_S$                        &  2.498374 & 0.000137 \\
+        $V_s$                        &  2.498374 & 0.000137 \\
         $V_{g,\text{tare}}$          & $-$0.000008 & 0.000031 \\
         $V_{\text{amp},\text{tare}}$ & $-$0.001150 & 0.006815 \\
         \bottomrule
     \end{tabularx}
 \end{table}
 \subsubsection*{Strain-gauge radius measurements}
-Four packets were acquired with the SMD mounted on the RFR at the
-$\pm\SI{2.56}{V}$ window. The per-packet channel statistics are reported in
+Four packets were acquired with the SMD mounted on the RFR, each channel at
+its selected window ($\pm\SI{2.56}{V}$ for $V_s$, $\pm\SI{0.64}{V}$ for $V_g$,
+$\pm\SI{1.28}{V}$ for $V_\text{amp}$). The per-packet channel statistics are reported in
 \cref{tab:part2_raw}, and the resulting strain and inside-radius estimates
 $r_{i,V_g}$ and $r_{i,V_\text{amp}}$ are summarised in \cref{tab:part2_radii}.
 Mean values across the four packets are reported in \cref{tab:summary}.
@@ -82,7 +85,7 @@ Mean values across the four packets are reported in \cref{tab:summary}.
         >{\centering\arraybackslash}X
         >{\centering\arraybackslash}X}
         \toprule\toprule
-        $\bar{V}_S$ & $\sigma_{V_S}$ &
+        $\bar{V}_s$ & $\sigma_{V_s}$ &
         $\bar{V}_g$ & $\sigma_{V_g}$ &
         $\bar{V}_\text{amp}$ & $\sigma_{V_\text{amp}}$ \\
         \midrule
@@ -123,7 +126,7 @@ $\SI{1}{in} = \SI{25.4}{\mm}$. The tape measure has $\frac{1}{8}$~in
 graduations, giving an instrument uncertainty of $\mu_C = \frac{1}{2}
 \times \frac{1}{8}~\text{in} = \SI{1.5875}{\mm}$ (95\% CI). Applying
 \cref{eq:circ_radius} yields
-$r_C = \SI{1600.20}{\mm} / (2\pi) = \SI{254.7}{\mm}
+$r_C = \SI{1600.20}{\mm} / (2\pi) = \SI{254.65}{\mm}
 \pm \SI{0.25}{\mm}$ (95\% CI).
 \subsubsection*{Summary}
 The three radius estimates are compared in \cref{tab:summary}. The circumferential
@@ -142,9 +145,9 @@ Uncertainties are propagated from the RSS analysis in \cref{app:uncertainty}.
         \toprule\toprule
         Method & $|\bar{r}|$ (\si{\mm}) & $\mu_{95}$ (\si{\mm}) \\
         \midrule
-        Strain gauge ($V_g$)          & 250.2 & 29.9 \\
-        Strain gauge ($V_\text{amp}$) & 238.4 & 22.5 \\
-        Circumference                 & 254.7 & 0.25 \\
+        Strain gauge ($V_g$)          & 250 & 30 \\
+        Strain gauge ($V_\text{amp}$) & 238 & 22 \\
+        Circumference                 & 254.65 & 0.25 \\
         \bottomrule
     \end{tabularx}
 \end{table}

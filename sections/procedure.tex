@@ -2,9 +2,9 @@
 \section{Procedure}
 \label{sec:procedure}
 \subsection*{Hardware Setup}
-The SMD was connected to the SGA, which was in turn connected to the SADI DAQ
+The SMD was connected to the SGA, which was in turn connected to the DAQ
 in the configuration shown in \cref{fig:wiring}. The SGA supplied a regulated \SI{2.5}{V} excitation voltage
-$V_S$~\cite{ootb:sga} to the Wheatstone bridge; the SADI DAQ recorded the
+$V_s$~\cite{ootb:sga} to the Wheatstone bridge; the DAQ recorded the
 bridge differential voltage $V_g$ and amplified output $V_\text{amp}$ on
 separate analog input channels. The DAQ communicated with the host computer over a
 USB connection enumerated as a virtual COM port.
@@ -15,8 +15,8 @@ SGA in either orientation without affecting measurement validity.
     \centering
     \includegraphics[width=\columnwidth]{figures/Figure 3}
     \caption{Wiring diagram showing the SMD connected to the Strain Gauge
-             Amplifier V3 (SGA) and the SADI DAQ. The DAQ supplies excitation
-             voltage $V_S$ and records $V_g$ (AIN1) and $V_\text{amp}$ (AIN2)
+             Amplifier V3 (SGA) and the DAQ. The DAQ supplies excitation
+             voltage $V_s$ and records $V_g$ (AIN1) and $V_\text{amp}$ (AIN2)
              on separate differential analog input channels.}
     \label{fig:wiring}
 \end{figure}
@@ -29,32 +29,15 @@ The physical bench configuration is shown in \cref{fig:bench}.
     \label{fig:bench}
 \end{figure}
 \subsection*{Software Setup}
-A data-acquisition script was written prior to the laboratory session following
-the algorithm described below. Strain and radius computations are implemented
-in a dedicated calculation subVI called from the main acquisition loop; this
-subVI accepts tared voltages, gauge parameters, and geometry inputs, and
-returns fiber strain, neutral-axis radius $r$, and inside radius
-$r_i = r - t/2$ per \cref{eq:r_inside}.
-Each iteration begins by reading one 50~ms packet from the DAQ over the serial
-port, yielding 2\,500 samples each of $V_S$, $V_g$, and $V_\text{amp}$.
-The per-packet mean $\overline{V}$ and standard deviation $\sigma_V$ are then
-computed for each channel; because $N = 2\,500 > 200$, the 95\% confidence
-interval is estimated as $\mu = 2\sigma$, consistent with the large-sample
-Gaussian approximation.
-When several packets of the same channel are combined, the packet means are
-averaged and their standard deviations are combined into the standard deviation
-of the mean by combining variances --- the standard deviations themselves are
-never averaged --- as given by \cref{eq:std_mean}:
-\begin{equation}
-    \sigma_{\overline{V}} =
-        \frac{\sqrt{\sigma_{V,1}^{2} + \sigma_{V,2}^{2} + \cdots + \sigma_{V,n}^{2}}}{n}
-    \label{eq:std_mean}
-\end{equation}
-The combined 95\% confidence interval is then $\mu = 2\sigma_{\overline{V}}$.
-Tare subtraction follows. With $\overline{V}_{g,\text{tare}}$ and
-$\overline{V}_{\text{amp},\text{tare}}$ denoting the means collected with the
-SMD lying flat, the tared differential voltages $\Delta V_g$ and
-$\Delta V_\text{amp}$ are given by \cref{eq:tare}:
+Implemented before the session, the acquisition algorithm is defined here
+independently of any particular programming language so that it may be
+reproduced in any environment. Each pass of the acquisition loop processes one
+data packet in sequence. First, one packet is read from the DAQ, giving
+$N = 2\,500$ samples per channel of $V_s$, $V_g$, and $V_\text{amp}$, and the
+per-channel mean $\overline{V}$ and standard deviation $\sigma_V$ are computed
+from those $N$ samples. The stored tare means $\overline{V}_{g,\text{tare}}$ and
+$\overline{V}_{\text{amp},\text{tare}}$, collected with the SMD lying flat, are
+then subtracted to form the tared voltages of \cref{eq:tare}:
 \begin{equation}
     \Delta V_g = \overline{V}_g - \overline{V}_{g,\text{tare}}
     \qquad
@@ -62,37 +45,49 @@ $\Delta V_\text{amp}$ are given by \cref{eq:tare}:
                           - \overline{V}_{\text{amp},\text{tare}}
     \label{eq:tare}
 \end{equation}
-Strain is then computed in the dedicated calculation function. With tared
-voltages $\Delta V_g$ and $\Delta V_\text{amp}$, excitation voltage
-$\overline{V}_S$, gauge factor $\mathrm{GF} = 2$, and amplifier gain
-$\mathrm{gain}$ as inputs, fiber strain is obtained from \cref{eq:strain_vg}
-for the direct channel:
+Next, from the tared voltages, gauge factor $\mathrm{GF} = 2$, excitation
+$\overline{V}_s$, and amplifier gain, the fiber strain is computed for the
+direct channel by \cref{eq:strain_vg}:
 \begin{equation}
-    \varepsilon_{V_g} = \frac{4\,\Delta V_g}{\mathrm{GF} \cdot \overline{V}_S}
+    \varepsilon_{V_g} = \frac{4\,\Delta V_g}{\mathrm{GF} \cdot \overline{V}_s}
     \label{eq:strain_vg}
 \end{equation}
-and from \cref{eq:strain_vamp} for the amplified channel:
+and for the amplified channel by \cref{eq:strain_vamp}:
 \begin{equation}
     \varepsilon_{V_\text{amp}} =
-        \frac{4\,\Delta V_\text{amp}}{\mathrm{GF} \cdot \overline{V}_S
+        \frac{4\,\Delta V_\text{amp}}{\mathrm{GF} \cdot \overline{V}_s
         \cdot \mathrm{gain}}
     \label{eq:strain_vamp}
 \end{equation}
-Each strain value is then converted to a radius estimate. With feeler gauge
-thickness $t = \SI{0.4}{mm}$ and adhesive layer thickness $d = \SI{0.03}{mm}$
-as inputs, the neutral-axis offset $y$ is computed via \cref{eq:y}. The
-strain--curvature relationship of \cref{eq:strain_curvature} is applied to
-yield the neutral-axis radius $r$, and \cref{eq:r_inside} then subtracts
-$t/2$ to obtain the inside radius estimates $r_{i,V_g}$ and
-$r_{i,V_\text{amp}}$. If the
-save flag is set, all computed values for the current packet (means, standard
-deviations, strains, and radii) are appended to an in-memory array. On loop
-exit, the full array is written to a CSV file. This sequence is summarized
-visually as a flowchart in \cref{fig:flowchart}.
-\begin{figure}[!b]
+Each strain is then converted to a radius: the neutral-axis offset $y$
+(\cref{eq:y}), the neutral-axis radius $r$ (\cref{eq:strain_curvature}), and the
+inside radius $r_i = r - t/2$ (\cref{eq:r_inside}) are evaluated using
+$t = \SI{0.4}{mm}$ and $d = \SI{0.03}{mm}$. Finally, if the save flag is set,
+the packet results are appended to an array, and on loop exit the full array is
+written to a CSV file.
+The number of samples per packet, $N = 2\,500$, exceeds 200, so each packet
+mean follows the large-sample Gaussian approximation and its 95\% confidence
+interval is given by \cref{eq:ci_large_n}:
+\begin{equation}
+    \mu = 2\sigma
+    \label{eq:ci_large_n}
+\end{equation}
+When several packets of one channel are combined, the packet means are averaged
+and the per-packet standard deviations are combined into the standard deviation
+of the mean by adding variances (the standard deviations themselves are never
+averaged), as given by \cref{eq:std_mean}:
+\begin{equation}
+    \sigma_{\overline{V}} =
+        \frac{\sqrt{\sigma_{V,1}^{2} + \sigma_{V,2}^{2} + \cdots + \sigma_{V,n}^{2}}}{n}
+    \label{eq:std_mean}
+\end{equation}
+The combined 95\% confidence interval is then $\mu = 2\sigma_{\overline{V}}$.
+This per-packet sequence is summarized visually as a flowchart in
+\cref{fig:flowchart}.
+\begin{figure}[!b] %remove and put H is whatever spaces you want - ! overrides internal params
     \centering
-    \includegraphics[width=0.75\columnwidth]{figures/Figure 2}
-    \caption{Flowchart of the data acquisition script. Each 50~ms block is
+    \includegraphics[width=\columnwidth]{figures/Figure 2}
+    \caption{Flowchart of the acquisition algorithm. Each 50~ms block is
              acquired, its mean and standard deviation computed, tare offsets
              subtracted, and strain and radius values calculated before the
              data are optionally written to a CSV file.}
@@ -100,13 +95,14 @@ visually as a flowchart in \cref{fig:flowchart}.
 \end{figure}
 \subsection*{Part~1: Sample-Window Exploration}
 With the SMD lying flat on the bench and both ends taped to prevent movement,
-the two SGA potentiometers were adjusted to bring $V_g$ and $V_\text{amp}$ as
-close to zero as possible. For $V_g$ in particular, the balance point was
-sought at the boundary between positive and negative output. Data were then
+the two SGA trim potentiometers were adjusted in turn. First, the balancing
+trim pot was adjusted until the sign of $V_g$ (CH1) just flipped, leaving its
+magnitude of order $10^{-6}$~V; then the centering trim pot was adjusted to
+bring $V_\text{amp}$ toward zero. Data were then
 collected at five sample windows: $\pm\SI{0.64}{V}$, $\pm\SI{1.28}{V}$,
 $\pm\SI{2.56}{V}$, $\pm\SI{5.12}{V}$, and $\pm\SI{10.24}{V}$. At each
 window, one 50~ms packet was acquired and the mean and standard deviation of
-$V_S$, $V_g$, and $V_\text{amp}$ were recorded. Results from all five windows
+$V_s$, $V_g$, and $V_\text{amp}$ were recorded. Results from all five windows
 were consolidated into a single table for comparison, which informed the window
 selection for Part~2. Some windows produced saturated readings, as discussed
 in \cref{sec:discussion}.
@@ -128,8 +124,10 @@ shown in \cref{fig:smdonrfr}, ensuring full contact along the feeler gauge.
              \SI{120}{\ohm} strain gauge bonded to its outer face.}
     \label{fig:smdonrfr}
 \end{figure}
-A data packet was acquired at the $\pm\SI{2.56}{V}$ sample window. The
-acquisition script executed the algorithm described above, producing inside
+Each ADC channel was set to its smallest non-saturating window
+($\pm\SI{2.56}{V}$ for $V_s$, $\pm\SI{0.64}{V}$ for $V_g$, and
+$\pm\SI{1.28}{V}$ for $V_\text{amp}$), and a data packet was acquired. The
+preceding algorithm was then executed on the acquired packet, producing inside
 radius estimates $r_{i,V_g}$ and $r_{i,V_\text{amp}}$ from the strain-gauge
 measurements.
 \subsubsection*{Circumferential radius measurement}
@@ -147,3 +145,4 @@ The radius was obtained from \cref{eq:circ_radius}.
              tension during the measurement.}
     \label{fig:tape}
 \end{figure}
+\FloatBarrier   % keep all Procedure figures from floating into III. Results

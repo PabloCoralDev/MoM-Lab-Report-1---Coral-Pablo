@@ -55,9 +55,9 @@ The tare values are single packets, so $\mu = 2\sigma$.
         Bridge voltage (tare)      & $\mu_{V_{g,\text{tare}}}$ & 2\,500        & \SI{62.0}{\micro\volt} \\
         Amplified voltage (loaded) & $\mu_{V_\text{amp}}$    & $4\times2\,500$ & \SI{13.18}{\milli\volt} \\
         Amplified voltage (tare)   & $\mu_{V_{\text{amp},\text{tare}}}$ & 2\,500 & \SI{13.63}{\milli\volt} \\
-        Excitation voltage         & $\mu_{V_S}$             & $4\times2\,500$ & \SI{141.8}{\micro\volt} \\
-        Tared bridge voltage       & $\mu_{\Delta V_g}$      & ---             & \SI{85.9}{\micro\volt} \\
-        Tared amplified voltage    & $\mu_{\Delta V_\text{amp}}$ & ---         & \SI{19.78}{\milli\volt} \\
+        Excitation voltage         & $\mu_{V_s}$             & $4\times2\,500$ & \SI{141.8}{\micro\volt} \\
+        Tared bridge voltage       & $\mu_{\Delta V_g}$      & n/a             & \SI{85.9}{\micro\volt} \\
+        Tared amplified voltage    & $\mu_{\Delta V_\text{amp}}$ & n/a         & \SI{19.78}{\milli\volt} \\
         \bottomrule
     \end{tabularx}
 \end{table}
@@ -87,22 +87,22 @@ Substituting $\mu_d = \SI{0.020}{\mm}$ and $\mu_t = \SI{0.015}{\mm}$:
 \end{equation}
 \subsection*{RSS Propagation of \cref{eq:strain_vg}}
 Strain from the direct bridge channel is
-$\varepsilon_{V_g} = 4\,\Delta V_g\,/\,(\mathrm{GF}\cdot\overline{V}_S)$.
+$\varepsilon_{V_g} = 4\,\Delta V_g\,/\,(\mathrm{GF}\cdot\overline{V}_s)$.
 The RSS propagation through the three independent inputs
-$\Delta V_g$, $\mathrm{GF}$, and $\overline{V}_S$ gives \cref{eq:u_eps_vg}:
+$\Delta V_g$, $\mathrm{GF}$, and $\overline{V}_s$ gives \cref{eq:u_eps_vg}:
 \begin{equation}
 \begin{split}
     \mu_{\varepsilon_{V_g}} = \Bigg[
-        &\left(\frac{4}{\mathrm{GF}\,\overline{V}_S}\,\mu_{\Delta V_g}\right)^2
-        +\left(\frac{-4\,\Delta V_g}{\mathrm{GF}^2\,\overline{V}_S}\,\mu_{GF}\right)^2 \\
-        &+\left(\frac{-4\,\Delta V_g}{\mathrm{GF}\,\overline{V}_S^2}\,\mu_{V_S}\right)^2
+        &\left(\frac{4}{\mathrm{GF}\,\overline{V}_s}\,\mu_{\Delta V_g}\right)^2
+        +\left(\frac{-4\,\Delta V_g}{\mathrm{GF}^2\,\overline{V}_s}\,\mu_{GF}\right)^2 \\
+        &+\left(\frac{-4\,\Delta V_g}{\mathrm{GF}\,\overline{V}_s^2}\,\mu_{V_s}\right)^2
     \Bigg]^{1/2}
 \end{split}
 \label{eq:u_eps_vg}
 \end{equation}
 Evaluating at representative mean values
 ($\Delta V_g = \SI{1190.25}{\micro\volt}$,
-$\overline{V}_S = \SI{2.4984}{\volt}$):
+$\overline{V}_s = \SI{2.4984}{\volt}$):
 \begin{equation}
 \begin{split}
     \mu_{\varepsilon_{V_g}} &= \big[(6.88\times10^{-5})^2
@@ -114,15 +114,15 @@ $\overline{V}_S = \SI{2.4984}{\volt}$):
 \end{equation}
 \subsection*{RSS Propagation of \cref{eq:strain_vamp}}
 Strain from the amplified channel is
-$\varepsilon_{V_\text{amp}} = 4\,\Delta V_\text{amp}\,/\,(\mathrm{GF}\cdot\overline{V}_S\cdot\mathrm{gain})$.
+$\varepsilon_{V_\text{amp}} = 4\,\Delta V_\text{amp}\,/\,(\mathrm{GF}\cdot\overline{V}_s\cdot\mathrm{gain})$.
 With four independent inputs the RSS propagation gives \cref{eq:u_eps_vamp}:
 \begin{equation}
 \begin{split}
     \mu_{\varepsilon_{V_\text{amp}}} = \Bigg[
-        &\left(\frac{4}{\mathrm{GF}\,\overline{V}_S\,\mathrm{gain}}\,\mu_{\Delta V_\text{amp}}\right)^2 \\
-        &+\left(\frac{-4\,\Delta V_\text{amp}}{\mathrm{GF}^2\,\overline{V}_S\,\mathrm{gain}}\,\mu_{GF}\right)^2 \\
-        &+\left(\frac{-4\,\Delta V_\text{amp}}{\mathrm{GF}\,\overline{V}_S^2\,\mathrm{gain}}\,\mu_{V_S}\right)^2 \\
-        &+\left(\frac{-4\,\Delta V_\text{amp}}{\mathrm{GF}\,\overline{V}_S\,\mathrm{gain}^2}\,\mu_{gain}\right)^2
+        &\left(\frac{4}{\mathrm{GF}\,\overline{V}_s\,\mathrm{gain}}\,\mu_{\Delta V_\text{amp}}\right)^2 \\
+        &+\left(\frac{-4\,\Delta V_\text{amp}}{\mathrm{GF}^2\,\overline{V}_s\,\mathrm{gain}}\,\mu_{GF}\right)^2 \\
+        &+\left(\frac{-4\,\Delta V_\text{amp}}{\mathrm{GF}\,\overline{V}_s^2\,\mathrm{gain}}\,\mu_{V_s}\right)^2 \\
+        &+\left(\frac{-4\,\Delta V_\text{amp}}{\mathrm{GF}\,\overline{V}_s\,\mathrm{gain}^2}\,\mu_{gain}\right)^2
     \Bigg]^{1/2}
 \end{split}
 \label{eq:u_eps_vamp}
@@ -154,13 +154,13 @@ $\mu_{r_i} = \mu_r$.
 For $r_{i,V_g}$, with $\varepsilon_{V_g} = \num{9.19e-4}$ and
 $\mu_{\varepsilon_{V_g}} = \num{6.9e-5}$:
 \begin{equation}
-    \mu_{r_{i,V_g}} = \sqrt{(23.2)^2 + (18.8)^2} = \SI{29.9}{\mm}
+    \mu_{r_{i,V_g}} = \sqrt{(23.2)^2 + (18.8)^2} = \SI{30}{\mm}
     \label{eq:u_rho_vg_num}
 \end{equation}
 For $r_{i,V_\text{amp}}$, with $|\varepsilon_{V_\text{amp}}| = \num{9.70e-4}$ and
 $\mu_{\varepsilon_{V_\text{amp}}} = \num{1.8e-5}$:
 \begin{equation}
-    \mu_{r_{i,V_\text{amp}}} = \sqrt{(22.0)^2 + (4.47)^2} = \SI{22.5}{\mm}
+    \mu_{r_{i,V_\text{amp}}} = \sqrt{(22.0)^2 + (4.47)^2} = \SI{22}{\mm}
     \label{eq:u_rho_vamp_num}
 \end{equation}
 \subsection*{RSS Propagation of \cref{eq:circ_radius}}
@@ -182,8 +182,8 @@ in their inputs with constant sensitivities ($\partial y/\partial d = 1$,
 $\partial y/\partial t = \tfrac{1}{2}$, $\partial r_C/\partial C = 1/2\pi$), so
 $\mu_y$ and $\mu_{r_C}$ do not depend on the measured value. The strain and
 inside-radius uncertainties, by contrast, are functions of the operating point:
-the sensitivities of $\varepsilon = 4\,\Delta V/(\mathrm{GF}\cdot\overline{V}_S)$
-vary with $\Delta V$ and $\overline{V}_S$, and $\mu_{r_i} = \mu_y/\varepsilon$ scales
+the sensitivities of $\varepsilon = 4\,\Delta V/(\mathrm{GF}\cdot\overline{V}_s)$
+vary with $\Delta V$ and $\overline{V}_s$, and $\mu_{r_i} = \mu_y/\varepsilon$ scales
 with the radius. The function-type values listed are representative, evaluated at
 the measured operating point.
 \begin{table}[H]
@@ -201,8 +201,8 @@ the measured operating point.
         $y$                    & Fixed    & 0.021 & \si{\mm} \\
         $\varepsilon_{V_g}$    & Function & \num{6.9e-5} & — \\
         $\varepsilon_{V_\text{amp}}$ & Function & \num{1.8e-5} & — \\
-        $r_{i,V_g}$            & Function & 29.9  & \si{\mm} \\
-        $r_{i,V_\text{amp}}$   & Function & 22.5  & \si{\mm} \\
+        $r_{i,V_g}$            & Function & 30  & \si{\mm} \\
+        $r_{i,V_\text{amp}}$   & Function & 22  & \si{\mm} \\
         $r_C$                  & Fixed    & 0.25  & \si{\mm} \\
         \bottomrule
     \end{tabularx}
